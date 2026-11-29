@@ -1,6 +1,6 @@
 {
   "type": "bundle",
-  "id": "bundle--62db7830-7181-5b9c-9811-1731e5636c9f",
+  "id": "bundle--88e6cde8-4097-595a-96bc-dc8ffc0177df",
   "objects": [
     {
       "type": "identity",
@@ -4253,6 +4253,33 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
+      "id": "indicator--a57f3cf0-0884-5cd6-9df8-9519ae06e98a",
+      "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
+      "created": "2026-11-29T00:00:00.000Z",
+      "modified": "2026-11-29T00:00:00.000Z",
+      "name": "Malicious Chrome extension glodgpbaomekodokhkmalbfghplgmekb",
+      "description": "SHA-256 indicator associated with malicious Chrome extension ID(s): glodgpbaomekodokhkmalbfghplgmekb",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '29ecbcd44d9e1121c2ba2edad26c214036ab83eeb41f7758e4252ae8f92e3393']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-29T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "chrome-extension-id",
+          "external_id": "glodgpbaomekodokhkmalbfghplgmekb"
+        },
+        {
+          "source_name": "MaliciousBrowserExtensions source",
+          "url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
       "id": "indicator--b6dd1426-1e66-55e7-9f04-0ea5cf0566e6",
       "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
       "created": "2026-08-17T00:00:00.000Z",
@@ -7304,6 +7331,33 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
+      "id": "indicator--197d2e0c-2658-5744-9adc-4f80613b99e9",
+      "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
+      "created": "2026-11-29T00:00:00.000Z",
+      "modified": "2026-11-29T00:00:00.000Z",
+      "name": "Malicious Chrome extension jcgkmngmiphpjekjbdlceibkclkknlpg",
+      "description": "SHA-256 indicator associated with malicious Chrome extension ID(s): jcgkmngmiphpjekjbdlceibkclkknlpg",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '4f96489bcf225e60e075a2f9ea51e8071befc39e4e8cf702db1fbe538170c5e9']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-29T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "chrome-extension-id",
+          "external_id": "jcgkmngmiphpjekjbdlceibkclkknlpg"
+        },
+        {
+          "source_name": "MaliciousBrowserExtensions source",
+          "url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
       "id": "indicator--59b9847c-c44a-5009-b9aa-21eb1949e0b9",
       "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
       "created": "2026-06-16T00:00:00.000Z",
@@ -9552,6 +9606,33 @@
         {
           "source_name": "MaliciousBrowserExtensions source",
           "url": "https://socket.dev/blog/chrome-vpn-extension-impersonation?utm_medium=feed"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f5be5e78-9b55-584e-872c-c5bb5a768e3c",
+      "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
+      "created": "2026-11-29T00:00:00.000Z",
+      "modified": "2026-11-29T00:00:00.000Z",
+      "name": "Malicious Chrome extension mdedbdlgcfpolgpfnbohlnjllabgfmbh",
+      "description": "SHA-256 indicator associated with malicious Chrome extension ID(s): mdedbdlgcfpolgpfnbohlnjllabgfmbh",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '64863903877f3acc948b4e27b3dcaa0da9b210c209f5c602e0ff901596dedf1c']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-29T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "chrome-extension-id",
+          "external_id": "mdedbdlgcfpolgpfnbohlnjllabgfmbh"
+        },
+        {
+          "source_name": "MaliciousBrowserExtensions source",
+          "url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm"
         }
       ]
     },
@@ -13587,6 +13668,33 @@
         {
           "source_name": "MaliciousBrowserExtensions source",
           "url": "https://thehackernews.com/2026/06/152-chrome-wallpaper-extensions-with.html"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b6e2ef0d-8862-571f-8662-c5e0ec3bd7bb",
+      "created_by_ref": "identity--1c878be9-fbaa-53e4-84c6-a5ead4b83013",
+      "created": "2026-11-29T00:00:00.000Z",
+      "modified": "2026-11-29T00:00:00.000Z",
+      "name": "Malicious Chrome extension gjoaiiohfnpmmfocbmokajcfocejknaa",
+      "description": "SHA-256 indicator associated with malicious Chrome extension ID(s): gjoaiiohfnpmmfocbmokajcfocejknaa",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8c8fa59c5adcb9fa3e4f495db1e4f41e99e9929e64c02e346f821e937bd1145e']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-29T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "chrome-extension-id",
+          "external_id": "gjoaiiohfnpmmfocbmokajcfocejknaa"
+        },
+        {
+          "source_name": "MaliciousBrowserExtensions source",
+          "url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm"
         }
       ]
     },
