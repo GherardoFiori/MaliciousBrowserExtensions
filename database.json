@@ -1,7 +1,7 @@
 {
   "dataset_version": "0.1",
-  "last_updated": "2026-10-15T14:24:21.687Z",
-  "total_samples": 994,
+  "last_updated": "2026-11-29T15:20:09.350Z",
+  "total_samples": 998,
   "extensions": [
     {
       "extension_id": "eheagnmidghfknkcaehacggccfiidhik",
@@ -6946,6 +6946,34 @@
       "date_reported": "2026-10-15",
       "date_added": "2026-10-15",
       "crx_sha256": "be9bb9fa479ec3076dbf8118dfcc2099086136ac2c36e7be82a30248f060f920"
+    },
+    {
+      "extension_id": "mdedbdlgcfpolgpfnbohlnjllabgfmbh",
+      "source_url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm",
+      "date_reported": "2026-11-29",
+      "date_added": "2026-11-29",
+      "crx_sha256": "64863903877f3acc948b4e27b3dcaa0da9b210c209f5c602e0ff901596dedf1c"
+    },
+    {
+      "extension_id": "glodgpbaomekodokhkmalbfghplgmekb",
+      "source_url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm",
+      "date_reported": "2026-11-29",
+      "date_added": "2026-11-29",
+      "crx_sha256": "29ecbcd44d9e1121c2ba2edad26c214036ab83eeb41f7758e4252ae8f92e3393"
+    },
+    {
+      "extension_id": "gjoaiiohfnpmmfocbmokajcfocejknaa",
+      "source_url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm",
+      "date_reported": "2026-11-29",
+      "date_added": "2026-11-29",
+      "crx_sha256": "8c8fa59c5adcb9fa3e4f495db1e4f41e99e9929e64c02e346f821e937bd1145e"
+    },
+    {
+      "extension_id": "jcgkmngmiphpjekjbdlceibkclkknlpg",
+      "source_url": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm",
+      "date_reported": "2026-11-29",
+      "date_added": "2026-11-29",
+      "crx_sha256": "4f96489bcf225e60e075a2f9ea51e8071befc39e4e8cf702db1fbe538170c5e9"
     }
   ]
 }
