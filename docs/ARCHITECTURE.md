@@ -2,7 +2,7 @@
 
 How MaliciousBrowserExtensions stores, adds and serves its samples, and why.
 
-**Status:** proposed, December 2026. The decisions still open are listed at the end.
+**Status:** proposed, December 2026. **Host chosen: GitHub Releases in a dedicated store repository** (§7). The decisions still open are listed at the end.
 
 ## 1. Summary
 
@@ -252,7 +252,7 @@ Taking the files out of the latest commit doesn't shrink clones. Either rewrite 
 
 ## 11. Open decisions
 
-1. **Host:** GitHub Releases in a dedicated store repository (recommended), or Hugging Face / Hetzner.
+1. **Host:** decided, GitHub Releases in a dedicated store repository. Still to settle: which account owns the store repository (normally the dataset maintainer).
 2. **Ask Hugging Face** (`safety@huggingface.co`) before any HF mirror.
 3. **History:** rewrite in place, or start a fresh repository.
 4. **n8n changes** in the upstream maintainer's workflows: dispatch to ingest instead of committing files, drop the job that rebuilds the index from files, and make feed sync skip `sample_available: false`.
