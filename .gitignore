@@ -1,0 +1,12 @@
+# Sample binaries live in the sample store (storage.json), never in git.
+*.crx
+*.xpi
+downloaded-samples/
+
+# Local artifacts
+migration-report.json
+ingest.log
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

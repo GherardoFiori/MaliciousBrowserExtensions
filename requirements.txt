@@ -1,0 +1,5 @@
+# Maintainer scripts (migrate, ingest, validate).
+# Researchers only need pyzipper for scripts/fetch_samples.py.
+pyzipper>=0.3.6
+boto3>=1.34
+jsonschema>=4.21

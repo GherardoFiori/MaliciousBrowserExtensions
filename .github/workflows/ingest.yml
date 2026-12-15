@@ -1,0 +1,85 @@
+name: Ingest samples
+
+# Called by the n8n pipeline (repository_dispatch) or by hand (workflow_dispatch).
+# Uploads new samples to the sample store (storage.json) and commits only the
+# database.json change.
+#
+#   POST https://api.github.com/repos/<owner>/<repo>/dispatches
+#   {"event_type": "ingest-samples",
+#    "client_payload": {"samples": [{"extension_id": "...", "download_url": "...",
+#                                    "source_url": "...", "date_reported": "YYYY-MM-DD"}]}}
+
+on:
+  repository_dispatch:
+    types: [ingest-samples]
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'JSON: one sample, or {"samples": [...]}'
+        required: true
+
+permissions:
+  contents: write
+
+# One ingest at a time, so database.json writes never race.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Ingest
+        id: ingest
+        env:
+          # Passed through the environment, never interpolated into the script.
+          MBX_PAYLOAD: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || inputs.payload }}
+          # Store credentials. Only the ones for the backend in storage.json are used.
+          # github-releases: a token with Contents read & write on the store repository.
+          STORE_GITHUB_TOKEN: ${{ secrets.STORE_GITHUB_TOKEN }}
+          # s3 (Hetzner Object Storage, R2, AWS, ...)
+          STORE_S3_ENDPOINT_URL: ${{ secrets.STORE_S3_ENDPOINT_URL }}
+          STORE_S3_ACCESS_KEY_ID: ${{ secrets.STORE_S3_ACCESS_KEY_ID }}
+          STORE_S3_SECRET_ACCESS_KEY: ${{ secrets.STORE_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set +e
+          python scripts/ingest.py --summary "$GITHUB_STEP_SUMMARY" > ingest.log
+          status=$?
+          cat ingest.log
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "added=$(grep -cE ': (added|new version added|sample restored)$' ingest.log)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate
+        run: python scripts/validate.py
+
+      - name: Commit
+        if: steps.ingest.outputs.added != '0'
+        env:
+          ADDED: ${{ steps.ingest.outputs.added }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add database.json
+          git commit -m "chore: ingest ${ADDED} sample(s)"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Fail if a sample was rejected
+        if: steps.ingest.outputs.status != '0'
+        run: |
+          echo "::error::Some samples were rejected, see the job summary."
+          exit 1
