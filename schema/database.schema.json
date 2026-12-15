@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GherardoFiori/MaliciousBrowserExtensions/schema/database.schema.json",
+  "title": "MaliciousBrowserExtensions database",
+  "type": "object",
+  "required": ["dataset_version", "last_updated", "total_samples", "extensions"],
+  "properties": {
+    "dataset_version": { "type": "string" },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "total_samples": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of records whose sample can be downloaded (sample_available is not false)."
+    },
+    "extensions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/extension" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "extension": {
+      "type": "object",
+      "required": ["extension_id", "browser_family", "package_format", "date_added", "crx_sha256"],
+      "properties": {
+        "extension_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Store ID: 32 chars a-p for Chrome, add-on ID (often an email-like string) for Firefox."
+        },
+        "browser_family": { "enum": ["chrome", "firefox", "edge", "opera", "safari"] },
+        "package_format": { "enum": ["crx", "xpi", "zip"] },
+        "source_url": { "type": ["string", "null"] },
+        "date_reported": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "date_added": { "$ref": "#/$defs/date" },
+        "crx_sha256": {
+          "description": "SHA-256 of the original package file (.crx or .xpi), lowercase hex. Also the storage key of the sample.",
+          "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }]
+        },
+        "size_bytes": {
+          "description": "Size of the original package file in bytes.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "collection_method": {
+          "description": "How the sample was collected: by hand, or by the n8n news monitor.",
+          "enum": ["manual", "automated"]
+        },
+        "sample_available": {
+          "description": "False when the record has no downloadable sample. Missing means true.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

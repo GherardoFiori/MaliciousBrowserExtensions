@@ -1,0 +1,20 @@
+{
+  "backend": "github-releases",
+  "public_base_url": "https://github.com/GherardoFiori/MaliciousBrowserExtensions-samples/releases/download",
+  "key_template": "samples-{prefix}/{sha256}.zip",
+  "github": {
+    "repository": "GherardoFiori/MaliciousBrowserExtensions-samples",
+    "release_body": "Encrypted samples for the MaliciousBrowserExtensions dataset (https://github.com/GherardoFiori/MaliciousBrowserExtensions). Each asset is a zip with password `infected` holding one known-malicious browser extension, named by its SHA-256. For security research only: open samples only in an isolated analysis environment."
+  },
+  "s3": {
+    "bucket": "malicious-browser-extensions",
+    "endpoint_url": null,
+    "region": null
+  },
+  "archive": {
+    "format": "zip",
+    "encryption": "AES-256",
+    "password": "infected",
+    "member_name": "{sha256}.{package_format}"
+  }
+}
